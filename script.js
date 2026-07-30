@@ -4,34 +4,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ---- LANGUAGE SWITCHER ----
-  const translations = {
-    en: {
-      'nav.start':'Start','nav.about':'About','nav.projects':'Projects','nav.team':'Team','nav.contact':'Contact','nav.hire':'Get Hired',
-      'selector.tag':'// choose your destination','selector.title':'Boulado ecosystem:<br /><em>studio or personal portfolio</em>','selector.sub':"Pick a banner to continue with the studio page or open BouladoS' personal portfolio.",'selector.studio':'Roblox development studio, team portfolio, projects and hiring.','selector.personal':'Personal red portfolio for Game Design, Environment Art, building and creative direction.','selector.openStudio':'Open studio ↓','selector.openPersonal':'Open personal portfolio →',
-      'hire.tag':'// get hired','hire.title':"Want to join<br /><em>Boulado Studio's?</em>",'hire.sub':'Use the custom form link to send your application and portfolio.','hire.button':'Open hiring form',
-      'personal.nav.home':'Home','personal.nav.projects':'Projects','personal.nav.tech':'Technical info','personal.nav.contact':'Contact','personal.eyebrow':'Personal creative portfolio','personal.heroAccent':'Game worlds with identity','personal.subtitle':'Game Designer, Environment Artist, Builder and Creative Director focused on Roblox experiences with strong visual direction, optimized delivery and memorable worlds.','personal.ctaProjects':'See projects','personal.ctaContact':'Contact me','personal.aboutTag':'// roles','personal.aboutTitle':'Creative direction,<br /><em>building and design</em>','personal.projectsTag':'// projects','personal.projectsTitle':'Main projects<br /><em>and misc archive</em>','personal.projectsSub':'Add your screenshots here and tag each card by style.','personal.main':'Main','personal.misc':'Misc','personal.mainTitle':'Main','personal.cardDesc':'Replace this card with one of your strongest projects and screenshots.','personal.miscTitle':'Misc','personal.miscSub':'Hidden-style archive for extra projects that can be opened from the Misc button.','personal.miscDesc':'Use this area for the large volume of secondary or experimental works.','personal.techTag':'// technical information','personal.techTitle':'Methods, optimization<br /><em>organization and delivery</em>','personal.techSub':'Add your docs link below with your technical methods.','personal.docsButton':'Open technical docs','personal.contactTag':'// contact','personal.contactTitle':"Let's build<br /><em>something strong</em>"
-    },
-    pt: {
-      'nav.start':'Início','nav.about':'Sobre','nav.projects':'Projetos','nav.team':'Equipe','nav.contact':'Contato','nav.hire':'Seja Contratado',
-      'selector.tag':'// escolha seu destino','selector.title':'Ecossistema Boulado:<br /><em>studio ou portfólio pessoal</em>','selector.sub':'Escolha um banner para continuar no site do studio ou abrir o portfólio pessoal do BouladoS.','selector.studio':'Studio de desenvolvimento Roblox, portfólio da equipe, projetos e contratação.','selector.personal':'Portfólio pessoal vermelho para Game Design, Environment Art, building e direção criativa.','selector.openStudio':'Abrir studio ↓','selector.openPersonal':'Abrir portfólio pessoal →',
-      'hire.tag':'// seja contratado','hire.title':"Quer entrar no<br /><em>Boulado Studio's?</em>",'hire.sub':'Use o link personalizado do formulário para enviar sua aplicação e portfólio.','hire.button':'Abrir formulário',
-      'personal.nav.home':'Início','personal.nav.projects':'Projetos','personal.nav.tech':'Informações técnicas','personal.nav.contact':'Contato','personal.eyebrow':'Portfólio criativo pessoal','personal.heroAccent':'Mundos com identidade','personal.subtitle':'Game Designer, Environment Artist, Builder e Creative Director focado em experiências Roblox com direção visual forte, entrega otimizada e mundos memoráveis.','personal.ctaProjects':'Ver projetos','personal.ctaContact':'Falar comigo','personal.aboutTag':'// funções','personal.aboutTitle':'Direção criativa,<br /><em>building e design</em>','personal.projectsTag':'// projetos','personal.projectsTitle':'Projetos principais<br /><em>e arquivo misc</em>','personal.projectsSub':'Coloque suas screenshots aqui e marque cada card por estilo.','personal.main':'Principais','personal.misc':'Misc','personal.mainTitle':'Principais','personal.cardDesc':'Substitua este card por um dos seus projetos mais fortes e screenshots.','personal.miscTitle':'Misc','personal.miscSub':'Arquivo estilo oculto para projetos extras que pode ser aberto pelo botão Misc.','personal.miscDesc':'Use esta área para o grande volume de trabalhos secundários ou experimentais.','personal.techTag':'// informações técnicas','personal.techTitle':'Métodos, otimização<br /><em>organização e entrega</em>','personal.techSub':'Adicione abaixo o link do docs com seus métodos técnicos.','personal.docsButton':'Abrir docs técnico','personal.contactTag':'// contato','personal.contactTitle':'Vamos construir<br /><em>algo forte</em>'
-    }
-  };
-  const applyLanguage = (lang) => {
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-    document.querySelectorAll('[data-i18n]').forEach(el => { const v = translations[lang][el.dataset.i18n]; if (v) el.textContent = v; });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = translations[lang][el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
-    localStorage.setItem('boulado-language', lang);
-  };
-  let currentLanguage = localStorage.getItem('boulado-language') || 'en';
-  applyLanguage(currentLanguage);
-  document.querySelectorAll('[data-language-toggle]').forEach(btn => btn.addEventListener('click', () => {
-    currentLanguage = currentLanguage === 'en' ? 'pt' : 'en';
-    applyLanguage(currentLanguage);
-  }));
-
   // ---- LOADER ----
   const loader     = document.getElementById('loader');
   const loaderFill = document.getElementById('loader-fill');
@@ -43,19 +15,22 @@ document.addEventListener('DOMContentLoaded', () => {
       progress = 100;
       clearInterval(fillInterval);
       setTimeout(() => {
-        if (loader) loader.classList.add('hidden');
+        loader.classList.add('hidden');
         document.body.style.overflow = '';
         // Trigger first visible reveals
         observeReveal();
       }, 300);
     }
-    if (loaderFill) loaderFill.style.width = progress + '%';
-    const loaderText = document.querySelector('.loader-text');
-    if (loaderText) loaderText.textContent =
-      progress < 40  ? 'Carregando Assets...'  :
-      progress < 70  ? 'Iniciando Engine...'   :
-      progress < 90  ? 'Construindo Mundo...'  :
-      'Pronto!';
+    loaderFill.style.width = progress + '%';
+    const lang = localStorage.getItem('site-lang') || 'en';
+    const loaderMsgs = lang === 'pt'
+      ? ['Carregando Assets...', 'Iniciando Engine...', 'Construindo Mundo...', 'Pronto!']
+      : ['Loading Assets...', 'Starting Engine...', 'Building World...', 'Ready!'];
+    document.querySelector('.loader-text').textContent =
+      progress < 40  ? loaderMsgs[0] :
+      progress < 70  ? loaderMsgs[1] :
+      progress < 90  ? loaderMsgs[2] :
+      loaderMsgs[3];
   }, 120);
 
   document.body.style.overflow = 'hidden';
@@ -87,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- NAV SCROLL ----
   const nav = document.getElementById('nav');
   const handleNavScroll = () => {
-    if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+    nav.classList.toggle('scrolled', window.scrollY > 60);
   };
   window.addEventListener('scroll', handleNavScroll, { passive: true });
   handleNavScroll();
@@ -96,13 +71,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('nav-toggle');
   const navLinks  = document.getElementById('nav-links');
 
-  if (navToggle && navLinks) navToggle.addEventListener('click', () => {
+  navToggle.addEventListener('click', () => {
     navToggle.classList.toggle('open');
     navLinks.classList.toggle('open');
   });
 
   // Close on link click
-  if (navLinks) navLinks.querySelectorAll('.nav-link').forEach(link => {
+  navLinks.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
       navToggle.classList.remove('open');
       navLinks.classList.remove('open');
@@ -125,9 +100,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- BACK TO TOP ----
   const backToTop = document.getElementById('back-to-top');
   window.addEventListener('scroll', () => {
-    if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 500);
+    backToTop.classList.toggle('visible', window.scrollY > 500);
   }, { passive: true });
-  if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // ---- REVEAL ON SCROLL ----
   function observeReveal() {
@@ -207,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- PROJECT FILTER ----
   const filterBtns  = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('#projects-grid .project-card');
+  const projectCards = document.querySelectorAll('.projects-grid .project-card');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -347,5 +322,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   `;
   document.head.appendChild(glitchStyle);
+
+});
+
+/* ===================================================
+   INTERNACIONALIZAÇÃO (EN padrão / PT-BR alternativo)
+   E EXTRAS: painel Misc, banners do gateway
+   =================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+
+  const I18N = window.SITE_I18N || {};
+
+  function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const dict = I18N[lang] && I18N[lang][key];
+      if (dict !== undefined) el.innerHTML = dict;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const dict = I18N[lang] && I18N[lang][key];
+      if (dict !== undefined) el.setAttribute('placeholder', dict);
+    });
+    document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
+    document.querySelectorAll('.lang-code').forEach(el => {
+      el.textContent = lang === 'pt' ? 'EN' : 'PT';
+    });
+    localStorage.setItem('site-lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+  }
+
+  const savedLang = localStorage.getItem('site-lang') || 'en';
+  applyLanguage(savedLang);
+
+  document.querySelectorAll('.lang-switch').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const current = localStorage.getItem('site-lang') || 'en';
+      applyLanguage(current === 'en' ? 'pt' : 'en');
+    });
+  });
+
+  /* ---- PAINEL "MISC" (projetos secundários no portfólio pessoal) ---- */
+  const miscToggle = document.getElementById('misc-toggle');
+  const miscPanel   = document.getElementById('misc-panel');
+  if (miscToggle && miscPanel) {
+    miscToggle.addEventListener('click', () => {
+      const isOpen = miscPanel.classList.toggle('open');
+      miscToggle.classList.toggle('open', isOpen);
+      const key = isOpen ? 'misc.hide' : 'misc.show';
+      const lang = localStorage.getItem('site-lang') || 'en';
+      const span = miscToggle.querySelector('span[data-i18n]');
+      if (span && I18N[lang] && I18N[lang][key]) {
+        span.setAttribute('data-i18n', key);
+        span.textContent = I18N[lang][key];
+      }
+    });
+  }
 
 });

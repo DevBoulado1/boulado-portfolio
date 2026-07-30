@@ -1,63 +1,360 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="personal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BouladoS — Personal Portfolio</title>
-  <meta name="description" content="Personal portfolio for BouladoS: Game Designer, Environment Artist, Builder and Creative Director." />
+  <title>BouladoS — Gabriel de Lima | Personal Portfolio</title>
+  <meta name="description" content="Portfólio pessoal de Gabriel de Lima (BouladoS) — Game Designer, Environment Artist, Builder e Creative Director." />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
-<body class="theme-red">
+<body>
+
+  <!-- ======= CURSOR CUSTOM ======= -->
   <div class="cursor" id="cursor"></div>
   <div class="cursor-follower" id="cursor-follower"></div>
-  <div class="loader" id="loader"><div class="loader-inner"><div class="loader-logo"><span class="loader-b">B</span><span class="loader-s">S</span></div><div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div><p class="loader-text">Starting system...</p></div></div>
 
+  <!-- ======= LOADER ======= -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-b">B</span><span class="loader-s">S</span>
+      </div>
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+      <p class="loader-text">Loading Assets...</p>
+    </div>
+  </div>
+
+  <!-- ======= NAV ======= -->
   <nav class="nav" id="nav">
     <div class="nav-container">
-      <a href="index.html#selector" class="nav-logo"><span class="logo-bracket">[</span><span class="logo-text">BOULADOS</span><span class="logo-accent">PORTFOLIO</span><span class="logo-bracket">]</span></a>
+      <a href="index.html" class="nav-logo" aria-label="Voltar ao portal">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">BOULADO</span>
+        <span class="logo-accent">S</span>
+        <span class="logo-bracket">]</span>
+      </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#personal-hero" class="nav-link" data-i18n="personal.nav.home">Home</a></li>
-        <li><a href="#personal-projects" class="nav-link" data-i18n="personal.nav.projects">Projects</a></li>
-        <li><a href="#technical" class="nav-link" data-i18n="personal.nav.tech">Technical info</a></li>
-        <li><a href="#personal-contact" class="nav-link" data-i18n="personal.nav.contact">Contact</a></li>
+        <li><a href="#home" class="nav-link" data-i18n="pv.nav.home">Home</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="pv.nav.projects">Projects</a></li>
+        <li><a href="#techinfo" class="nav-link" data-i18n="pv.nav.techinfo">Technical Info</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="pv.nav.contact">Contact</a></li>
       </ul>
-      <button class="language-toggle" data-language-toggle aria-label="Change language" title="Change language">🌐</button>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <a href="#contact" class="btn btn-outline nav-cta" data-i18n="pv.hero.btn2">Get in Touch</a>
+      <button class="lang-switch" id="lang-btn" aria-label="Change language">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        <span class="lang-code">PT</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
-  <section class="hero" id="personal-hero">
-    <div class="hero-bg"><div class="hero-grid"></div><div class="hero-glow hero-glow--1"></div><div class="hero-glow hero-glow--2"></div><div class="hero-particles" id="hero-particles"></div></div>
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow--1"></div>
+      <div class="hero-glow hero-glow--2"></div>
+      <div class="hero-orb hero-orb--1"></div>
+      <div class="hero-orb hero-orb--2"></div>
+      <div class="hero-particles" id="hero-particles"></div>
+    </div>
+
     <div class="hero-content">
-      <div class="hero-eyebrow reveal"><span class="eyebrow-dot"></span><span data-i18n="personal.eyebrow">Personal creative portfolio</span><span class="eyebrow-dot"></span></div>
-      <h1 class="hero-title reveal reveal--delay-1"><span class="title-line">BouladoS</span><span class="title-line title-line--accent" data-i18n="personal.heroAccent">Game worlds with identity</span></h1>
-      <p class="hero-sub reveal reveal--delay-2" data-i18n="personal.subtitle">Game Designer, Environment Artist, Builder and Creative Director focused on Roblox experiences with strong visual direction, optimized delivery and memorable worlds.</p>
-      <div class="hero-actions reveal reveal--delay-3"><a href="#personal-projects" class="btn btn-primary" data-i18n="personal.ctaProjects">See projects</a><a href="#personal-contact" class="btn btn-ghost" data-i18n="personal.ctaContact">Contact me</a></div>
+      <div class="hero-eyebrow reveal">
+        <span class="eyebrow-dot"></span>
+        <span data-i18n="pv.hero.eyebrow">Personal Portfolio</span>
+        <span class="eyebrow-dot"></span>
+      </div>
+
+      <h1 class="hero-title reveal reveal--delay-1">
+        <span class="title-line title-line--accent" data-i18n="pv.hero.title1">Gabriel de Lima</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal--delay-2" style="font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.95rem;" data-i18n="pv.hero.roles">
+        Game Designer · Environment Artist · Builder · Creative Director
+      </p>
+      <p class="hero-sub reveal reveal--delay-2" data-i18n="pv.hero.sub">
+        I build worlds, environments and creative direction for Roblox experiences —
+        <br />from first blockout to shipped product.
+      </p>
+
+      <div class="hero-actions reveal reveal--delay-3">
+        <a href="#projects" class="btn btn-primary">
+          <span data-i18n="pv.hero.btn1">View Projects</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">
+          <span data-i18n="pv.hero.btn2">Get in Touch</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
     </div>
   </section>
 
-  <section class="about section" id="personal-about">
-    <div class="container"><div class="section-header reveal"><span class="section-tag" data-i18n="personal.aboutTag">// roles</span><h2 class="section-title" data-i18n-html="personal.aboutTitle">Creative direction,<br /><em>building and design</em></h2></div>
-      <div class="about-badges reveal"><span class="badge">Game Designer</span><span class="badge">Environment Artist</span><span class="badge">Builder</span><span class="badge">Creative Director</span><span class="badge">Low Poly</span><span class="badge">Realistic</span><span class="badge">Stylized</span></div>
+  <!-- ======= PROJECTS ======= -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="pv.projects.tag">// portfolio</span>
+        <h2 class="section-title" data-i18n="pv.projects.title">Selected<br /><em>work</em></h2>
+        <p class="section-sub" data-i18n="pv.projects.sub">A look into environments, builds and creative direction.</p>
+      </div>
+
+      <div class="projects-filter reveal">
+        <button class="filter-btn active" data-filter="all" data-i18n="pv.filter.all">All</button>
+        <button class="filter-btn" data-filter="lowpoly" data-i18n="pv.filter.lowpoly">Low Poly</button>
+        <button class="filter-btn" data-filter="realistic" data-i18n="pv.filter.realistic">Realistic</button>
+        <button class="filter-btn" data-filter="stylized" data-i18n="pv.filter.stylized">Stylized</button>
+      </div>
+
+      <span class="section-tag" style="display:block; margin: 2.5rem 0 1.5rem;" data-i18n="pv.projects.main.tag">// main projects</span>
+
+      <!-- PROJETOS PRINCIPAIS — substitua as imagens pelas fotos reais dos seus projetos -->
+      <div class="projects-grid" id="projects-grid">
+
+        <article class="project-card project-card--featured reveal" data-category="stylized">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=800&q=80" alt="Projeto Principal 1" loading="lazy" />
+            <div class="project-overlay">
+              <a href="#" class="project-play" target="_blank" rel="noopener">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </a>
+            </div>
+            <div class="featured-badge" data-i18n="featured.badge">FEATURED</div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag--stylized" data-i18n="pv.filter.stylized">Stylized</span>
+              <span class="tag">Environment Art</span>
+            </div>
+            <h3 class="project-title">Nome do Projeto Principal 1</h3>
+            <p class="project-desc">Descrição do ambiente/projeto — substitua por um resumo real do trabalho.</p>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal--delay-1" data-category="realistic">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1533779183197-fe1359b6d9a3?w=800&q=80" alt="Projeto Principal 2" loading="lazy" />
+            <div class="project-overlay">
+              <a href="#" class="project-play" target="_blank" rel="noopener">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag--realistic" data-i18n="pv.filter.realistic">Realistic</span>
+              <span class="tag">Building</span>
+            </div>
+            <h3 class="project-title">Nome do Projeto Principal 2</h3>
+            <p class="project-desc">Descrição do ambiente/projeto — substitua por um resumo real do trabalho.</p>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal--delay-2" data-category="lowpoly">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80" alt="Projeto Principal 3" loading="lazy" />
+            <div class="project-overlay">
+              <a href="#" class="project-play" target="_blank" rel="noopener">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag--lowpoly" data-i18n="pv.filter.lowpoly">Low Poly</span>
+              <span class="tag">Creative Direction</span>
+            </div>
+            <h3 class="project-title">Nome do Projeto Principal 3</h3>
+            <p class="project-desc">Descrição do ambiente/projeto — substitua por um resumo real do trabalho.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- BOTÃO PARA ABRIR OS PROJETOS "MISC" (não aparecem direto, só ao clicar) -->
+      <div class="misc-toggle-wrap">
+        <button class="misc-toggle" id="misc-toggle">
+          <span data-i18n="misc.show">Show Misc Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- PAINEL MISC — fica escondido até o botão acima ser clicado -->
+      <div class="misc-panel" id="misc-panel">
+        <span class="section-tag" data-i18n="pv.projects.misc.tag">// misc</span>
+        <h3 class="section-title" style="font-size: clamp(1.5rem, 3vw, 2rem); margin: 0.5rem 0 1.5rem;" data-i18n="pv.projects.misc.title">Extra work<br /><em>& experiments</em></h3>
+
+        <div class="projects-grid" id="misc-projects-grid">
+
+          <article class="project-card reveal" data-category="lowpoly">
+            <div class="project-img-wrap">
+              <img src="https://images.unsplash.com/photo-1614850523060-8da1d56ae167?w=800&q=80" alt="Projeto Misc 1" loading="lazy" />
+              <div class="project-overlay">
+                <a href="#" class="project-play" target="_blank" rel="noopener">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-tags">
+                <span class="tag tag--lowpoly" data-i18n="pv.filter.lowpoly">Low Poly</span>
+              </div>
+              <h3 class="project-title">Nome do Projeto Misc 1</h3>
+              <p class="project-desc">Descrição curta — substitua pelo resumo real.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal reveal--delay-1" data-category="stylized">
+            <div class="project-img-wrap">
+              <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&q=80" alt="Projeto Misc 2" loading="lazy" />
+              <div class="project-overlay">
+                <a href="#" class="project-play" target="_blank" rel="noopener">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-tags">
+                <span class="tag tag--stylized" data-i18n="pv.filter.stylized">Stylized</span>
+              </div>
+              <h3 class="project-title">Nome do Projeto Misc 2</h3>
+              <p class="project-desc">Descrição curta — substitua pelo resumo real.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <section class="projects section" id="personal-projects">
-    <div class="container"><div class="section-header reveal"><span class="section-tag" data-i18n="personal.projectsTag">// projects</span><h2 class="section-title" data-i18n-html="personal.projectsTitle">Main projects<br /><em>and misc archive</em></h2><p class="section-sub" data-i18n="personal.projectsSub">Add your screenshots here and tag each card by style.</p></div>
-      <div class="project-tabs reveal"><a class="btn btn-primary" href="#main-projects" data-i18n="personal.main">Main</a><a class="btn btn-outline" href="#misc-projects" data-i18n="personal.misc">Misc</a></div>
-      <div class="project-subsection" id="main-projects"><h3 data-i18n="personal.mainTitle">Main</h3><div class="projects-grid"><article class="project-card reveal" data-category="low-poly"><div class="project-img-wrap"><img src="banner.png" alt="Main project placeholder" onerror="this.style.display='none'" /></div><div class="project-info"><div class="project-tags"><span class="tag">Low Poly</span><span class="tag">Stylized</span></div><h3 class="project-title">Featured Project</h3><p class="project-desc" data-i18n="personal.cardDesc">Replace this card with one of your strongest projects and screenshots.</p></div></article></div></div>
-      <div class="project-subsection" id="misc-projects"><h3 data-i18n="personal.miscTitle">Misc</h3><p class="section-sub" data-i18n="personal.miscSub">Hidden-style archive for extra projects that can be opened from the Misc button.</p><div class="projects-grid"><article class="project-card reveal" data-category="realistic"><div class="project-info"><div class="project-tags"><span class="tag">Realistic</span><span class="tag">Environment</span></div><h3 class="project-title">Misc Project</h3><p class="project-desc" data-i18n="personal.miscDesc">Use this area for the large volume of secondary or experimental works.</p></div></article></div></div>
+  <!-- ======= TECHNICAL INFO ======= -->
+  <section class="about section" id="techinfo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="pv.tech.tag">// technical info</span>
+        <h2 class="section-title" data-i18n="pv.tech.title">How I<br /><em>work</em></h2>
+      </div>
+      <div class="techinfo-card reveal">
+        <p data-i18n="pv.tech.desc">Documentation on my optimization methods, project organization, file delivery standards and creative workflow.</p>
+        <!-- COLOQUE AQUI O LINK DO SEU DOCS COM INFORMAÇÕES TÉCNICAS -->
+        <a href="https://docs.google.com/document/d/SEU-DOCUMENTO-AQUI" target="_blank" rel="noopener" class="btn btn-primary">
+          <span data-i18n="pv.tech.btn">Open Technical Docs</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="about section" id="technical"><div class="container"><div class="section-header reveal"><span class="section-tag" data-i18n="personal.techTag">// technical information</span><h2 class="section-title" data-i18n-html="personal.techTitle">Methods, optimization<br /><em>organization and delivery</em></h2><p class="section-sub" data-i18n="personal.techSub">Add your docs link below with your technical methods.</p><div class="docs-card"><a class="btn btn-primary" href="https://docs.google.com/" target="_blank" rel="noopener noreferrer" data-i18n="personal.docsButton">Open technical docs</a></div></div></div></section>
+  <!-- ======= CONTACT ======= -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag" data-i18n="pv.contact.tag">// contact</span>
+          <h2 class="section-title" data-i18n="pv.contact.title">Let's build<br /><em>something together</em></h2>
+          <p data-i18n="pv.contact.p">Open to freelance environment art, building and creative direction work.</p>
 
-  <section class="contact section" id="personal-contact"><div class="container"><div class="contact-grid"><div class="contact-info reveal"><span class="section-tag" data-i18n="personal.contactTag">// contact</span><h2 class="section-title" data-i18n-html="personal.contactTitle">Let's build<br /><em>something strong</em></h2><div class="contact-items"><a class="contact-item contact-item-link" href="https://discord.gg/bouladostudios" target="_blank" rel="noopener noreferrer"><div class="contact-icon">✦</div><div><span class="contact-label">Discord</span><span class="contact-val">BouladoS</span></div></a><a class="contact-item contact-item-link" href="https://x.com/BouladoStudios" target="_blank" rel="noopener noreferrer"><div class="contact-icon">𝕏</div><div><span class="contact-label">Twitter / X</span><span class="contact-val">@BouladoStudios</span></div></a></div></div></div></div></section>
+          <div class="contact-items">
+            <!-- COLOQUE O LINK DO SEU DISCORD (perfil ou servidor) AQUI -->
+            <a href="https://discord.gg/SEU-LINK-AQUI" target="_blank" rel="noopener" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="pv.contact.discord.label">Discord</span>
+                <span class="contact-val">BouladoS</span>
+              </div>
+            </a>
+            <a href="mailto:gabriel123oip@gmail.com" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="contact.email.label">Email</span>
+                <span class="contact-val">gabriel123oip@gmail.com</span>
+              </div>
+            </a>
+            <!-- COLOQUE O LINK DO SEU PERFIL NO X (TWITTER) AQUI -->
+            <a href="https://x.com/SEU-USUARIO-AQUI" target="_blank" rel="noopener" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </div>
+              <div>
+                <span class="contact-label" data-i18n="pv.contact.twitter.label">Twitter / X</span>
+                <span class="contact-val">@BouladoS</span>
+              </div>
+            </a>
+          </div>
+        </div>
 
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">⌃</button>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/SEU-ID-AQUI" method="POST">
+          <div class="form-group">
+            <label for="name" data-i18n="form.name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" data-i18n-placeholder="form.name.ph" required />
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="form.email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" data-i18n-placeholder="form.email.ph" required />
+          </div>
+          <div class="form-group">
+            <label for="message" data-i18n="form.message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your project..." data-i18n-placeholder="form.message.ph" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span data-i18n="form.submit">Send Message</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+          <p class="form-note" data-i18n="form.note">Guaranteed response within 24 business hours.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-bracket">[</span>
+            <span class="logo-text">BOULADO</span>
+            <span class="logo-accent">S</span>
+            <span class="logo-bracket">]</span>
+          </a>
+          <p data-i18n="pv.footer.tagline">Game Designer · Environment Artist · Builder · Creative Director.</p>
+          <div class="footer-socials">
+            <a href="https://discord.gg/SEU-LINK-AQUI" target="_blank" rel="noopener" aria-label="Discord" class="footer-social">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+            </a>
+            <a href="https://x.com/SEU-USUARIO-AQUI" target="_blank" rel="noopener" aria-label="Twitter" class="footer-social">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="pv.footer.copyright">© 2024 Gabriel de Lima (BouladoS). All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
