@@ -4,6 +4,34 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // ---- LANGUAGE SWITCHER ----
+  const translations = {
+    en: {
+      'nav.start':'Start','nav.about':'About','nav.projects':'Projects','nav.team':'Team','nav.contact':'Contact','nav.hire':'Get Hired',
+      'selector.tag':'// choose your destination','selector.title':'Boulado ecosystem:<br /><em>studio or personal portfolio</em>','selector.sub':"Pick a banner to continue with the studio page or open BouladoS' personal portfolio.",'selector.studio':'Roblox development studio, team portfolio, projects and hiring.','selector.personal':'Personal red portfolio for Game Design, Environment Art, building and creative direction.','selector.openStudio':'Open studio ↓','selector.openPersonal':'Open personal portfolio →',
+      'hire.tag':'// get hired','hire.title':"Want to join<br /><em>Boulado Studio's?</em>",'hire.sub':'Use the custom form link to send your application and portfolio.','hire.button':'Open hiring form',
+      'personal.nav.home':'Home','personal.nav.projects':'Projects','personal.nav.tech':'Technical info','personal.nav.contact':'Contact','personal.eyebrow':'Personal creative portfolio','personal.heroAccent':'Game worlds with identity','personal.subtitle':'Game Designer, Environment Artist, Builder and Creative Director focused on Roblox experiences with strong visual direction, optimized delivery and memorable worlds.','personal.ctaProjects':'See projects','personal.ctaContact':'Contact me','personal.aboutTag':'// roles','personal.aboutTitle':'Creative direction,<br /><em>building and design</em>','personal.projectsTag':'// projects','personal.projectsTitle':'Main projects<br /><em>and misc archive</em>','personal.projectsSub':'Add your screenshots here and tag each card by style.','personal.main':'Main','personal.misc':'Misc','personal.mainTitle':'Main','personal.cardDesc':'Replace this card with one of your strongest projects and screenshots.','personal.miscTitle':'Misc','personal.miscSub':'Hidden-style archive for extra projects that can be opened from the Misc button.','personal.miscDesc':'Use this area for the large volume of secondary or experimental works.','personal.techTag':'// technical information','personal.techTitle':'Methods, optimization<br /><em>organization and delivery</em>','personal.techSub':'Add your docs link below with your technical methods.','personal.docsButton':'Open technical docs','personal.contactTag':'// contact','personal.contactTitle':"Let's build<br /><em>something strong</em>"
+    },
+    pt: {
+      'nav.start':'Início','nav.about':'Sobre','nav.projects':'Projetos','nav.team':'Equipe','nav.contact':'Contato','nav.hire':'Seja Contratado',
+      'selector.tag':'// escolha seu destino','selector.title':'Ecossistema Boulado:<br /><em>studio ou portfólio pessoal</em>','selector.sub':'Escolha um banner para continuar no site do studio ou abrir o portfólio pessoal do BouladoS.','selector.studio':'Studio de desenvolvimento Roblox, portfólio da equipe, projetos e contratação.','selector.personal':'Portfólio pessoal vermelho para Game Design, Environment Art, building e direção criativa.','selector.openStudio':'Abrir studio ↓','selector.openPersonal':'Abrir portfólio pessoal →',
+      'hire.tag':'// seja contratado','hire.title':"Quer entrar no<br /><em>Boulado Studio's?</em>",'hire.sub':'Use o link personalizado do formulário para enviar sua aplicação e portfólio.','hire.button':'Abrir formulário',
+      'personal.nav.home':'Início','personal.nav.projects':'Projetos','personal.nav.tech':'Informações técnicas','personal.nav.contact':'Contato','personal.eyebrow':'Portfólio criativo pessoal','personal.heroAccent':'Mundos com identidade','personal.subtitle':'Game Designer, Environment Artist, Builder e Creative Director focado em experiências Roblox com direção visual forte, entrega otimizada e mundos memoráveis.','personal.ctaProjects':'Ver projetos','personal.ctaContact':'Falar comigo','personal.aboutTag':'// funções','personal.aboutTitle':'Direção criativa,<br /><em>building e design</em>','personal.projectsTag':'// projetos','personal.projectsTitle':'Projetos principais<br /><em>e arquivo misc</em>','personal.projectsSub':'Coloque suas screenshots aqui e marque cada card por estilo.','personal.main':'Principais','personal.misc':'Misc','personal.mainTitle':'Principais','personal.cardDesc':'Substitua este card por um dos seus projetos mais fortes e screenshots.','personal.miscTitle':'Misc','personal.miscSub':'Arquivo estilo oculto para projetos extras que pode ser aberto pelo botão Misc.','personal.miscDesc':'Use esta área para o grande volume de trabalhos secundários ou experimentais.','personal.techTag':'// informações técnicas','personal.techTitle':'Métodos, otimização<br /><em>organização e entrega</em>','personal.techSub':'Adicione abaixo o link do docs com seus métodos técnicos.','personal.docsButton':'Abrir docs técnico','personal.contactTag':'// contato','personal.contactTitle':'Vamos construir<br /><em>algo forte</em>'
+    }
+  };
+  const applyLanguage = (lang) => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = translations[lang][el.dataset.i18n]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = translations[lang][el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+    localStorage.setItem('boulado-language', lang);
+  };
+  let currentLanguage = localStorage.getItem('boulado-language') || 'en';
+  applyLanguage(currentLanguage);
+  document.querySelectorAll('[data-language-toggle]').forEach(btn => btn.addEventListener('click', () => {
+    currentLanguage = currentLanguage === 'en' ? 'pt' : 'en';
+    applyLanguage(currentLanguage);
+  }));
+
   // ---- LOADER ----
   const loader     = document.getElementById('loader');
   const loaderFill = document.getElementById('loader-fill');
@@ -15,14 +43,15 @@ document.addEventListener('DOMContentLoaded', () => {
       progress = 100;
       clearInterval(fillInterval);
       setTimeout(() => {
-        loader.classList.add('hidden');
+        if (loader) loader.classList.add('hidden');
         document.body.style.overflow = '';
         // Trigger first visible reveals
         observeReveal();
       }, 300);
     }
-    loaderFill.style.width = progress + '%';
-    document.querySelector('.loader-text').textContent =
+    if (loaderFill) loaderFill.style.width = progress + '%';
+    const loaderText = document.querySelector('.loader-text');
+    if (loaderText) loaderText.textContent =
       progress < 40  ? 'Carregando Assets...'  :
       progress < 70  ? 'Iniciando Engine...'   :
       progress < 90  ? 'Construindo Mundo...'  :
@@ -58,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- NAV SCROLL ----
   const nav = document.getElementById('nav');
   const handleNavScroll = () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
   };
   window.addEventListener('scroll', handleNavScroll, { passive: true });
   handleNavScroll();
@@ -67,13 +96,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('nav-toggle');
   const navLinks  = document.getElementById('nav-links');
 
-  navToggle.addEventListener('click', () => {
+  if (navToggle && navLinks) navToggle.addEventListener('click', () => {
     navToggle.classList.toggle('open');
     navLinks.classList.toggle('open');
   });
 
   // Close on link click
-  navLinks.querySelectorAll('.nav-link').forEach(link => {
+  if (navLinks) navLinks.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
       navToggle.classList.remove('open');
       navLinks.classList.remove('open');
@@ -96,9 +125,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- BACK TO TOP ----
   const backToTop = document.getElementById('back-to-top');
   window.addEventListener('scroll', () => {
-    backToTop.classList.toggle('visible', window.scrollY > 500);
+    if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 500);
   }, { passive: true });
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // ---- REVEAL ON SCROLL ----
   function observeReveal() {

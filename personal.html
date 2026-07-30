@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BouladoS — Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio for BouladoS: Game Designer, Environment Artist, Builder and Creative Director." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="theme-red">
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+  <div class="loader" id="loader"><div class="loader-inner"><div class="loader-logo"><span class="loader-b">B</span><span class="loader-s">S</span></div><div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div><p class="loader-text">Starting system...</p></div></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="index.html#selector" class="nav-logo"><span class="logo-bracket">[</span><span class="logo-text">BOULADOS</span><span class="logo-accent">PORTFOLIO</span><span class="logo-bracket">]</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#personal-hero" class="nav-link" data-i18n="personal.nav.home">Home</a></li>
+        <li><a href="#personal-projects" class="nav-link" data-i18n="personal.nav.projects">Projects</a></li>
+        <li><a href="#technical" class="nav-link" data-i18n="personal.nav.tech">Technical info</a></li>
+        <li><a href="#personal-contact" class="nav-link" data-i18n="personal.nav.contact">Contact</a></li>
+      </ul>
+      <button class="language-toggle" data-language-toggle aria-label="Change language" title="Change language">🌐</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="hero" id="personal-hero">
+    <div class="hero-bg"><div class="hero-grid"></div><div class="hero-glow hero-glow--1"></div><div class="hero-glow hero-glow--2"></div><div class="hero-particles" id="hero-particles"></div></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal"><span class="eyebrow-dot"></span><span data-i18n="personal.eyebrow">Personal creative portfolio</span><span class="eyebrow-dot"></span></div>
+      <h1 class="hero-title reveal reveal--delay-1"><span class="title-line">BouladoS</span><span class="title-line title-line--accent" data-i18n="personal.heroAccent">Game worlds with identity</span></h1>
+      <p class="hero-sub reveal reveal--delay-2" data-i18n="personal.subtitle">Game Designer, Environment Artist, Builder and Creative Director focused on Roblox experiences with strong visual direction, optimized delivery and memorable worlds.</p>
+      <div class="hero-actions reveal reveal--delay-3"><a href="#personal-projects" class="btn btn-primary" data-i18n="personal.ctaProjects">See projects</a><a href="#personal-contact" class="btn btn-ghost" data-i18n="personal.ctaContact">Contact me</a></div>
+    </div>
+  </section>
+
+  <section class="about section" id="personal-about">
+    <div class="container"><div class="section-header reveal"><span class="section-tag" data-i18n="personal.aboutTag">// roles</span><h2 class="section-title" data-i18n-html="personal.aboutTitle">Creative direction,<br /><em>building and design</em></h2></div>
+      <div class="about-badges reveal"><span class="badge">Game Designer</span><span class="badge">Environment Artist</span><span class="badge">Builder</span><span class="badge">Creative Director</span><span class="badge">Low Poly</span><span class="badge">Realistic</span><span class="badge">Stylized</span></div>
+    </div>
+  </section>
+
+  <section class="projects section" id="personal-projects">
+    <div class="container"><div class="section-header reveal"><span class="section-tag" data-i18n="personal.projectsTag">// projects</span><h2 class="section-title" data-i18n-html="personal.projectsTitle">Main projects<br /><em>and misc archive</em></h2><p class="section-sub" data-i18n="personal.projectsSub">Add your screenshots here and tag each card by style.</p></div>
+      <div class="project-tabs reveal"><a class="btn btn-primary" href="#main-projects" data-i18n="personal.main">Main</a><a class="btn btn-outline" href="#misc-projects" data-i18n="personal.misc">Misc</a></div>
+      <div class="project-subsection" id="main-projects"><h3 data-i18n="personal.mainTitle">Main</h3><div class="projects-grid"><article class="project-card reveal" data-category="low-poly"><div class="project-img-wrap"><img src="banner.png" alt="Main project placeholder" onerror="this.style.display='none'" /></div><div class="project-info"><div class="project-tags"><span class="tag">Low Poly</span><span class="tag">Stylized</span></div><h3 class="project-title">Featured Project</h3><p class="project-desc" data-i18n="personal.cardDesc">Replace this card with one of your strongest projects and screenshots.</p></div></article></div></div>
+      <div class="project-subsection" id="misc-projects"><h3 data-i18n="personal.miscTitle">Misc</h3><p class="section-sub" data-i18n="personal.miscSub">Hidden-style archive for extra projects that can be opened from the Misc button.</p><div class="projects-grid"><article class="project-card reveal" data-category="realistic"><div class="project-info"><div class="project-tags"><span class="tag">Realistic</span><span class="tag">Environment</span></div><h3 class="project-title">Misc Project</h3><p class="project-desc" data-i18n="personal.miscDesc">Use this area for the large volume of secondary or experimental works.</p></div></article></div></div>
+    </div>
+  </section>
+
+  <section class="about section" id="technical"><div class="container"><div class="section-header reveal"><span class="section-tag" data-i18n="personal.techTag">// technical information</span><h2 class="section-title" data-i18n-html="personal.techTitle">Methods, optimization<br /><em>organization and delivery</em></h2><p class="section-sub" data-i18n="personal.techSub">Add your docs link below with your technical methods.</p><div class="docs-card"><a class="btn btn-primary" href="https://docs.google.com/" target="_blank" rel="noopener noreferrer" data-i18n="personal.docsButton">Open technical docs</a></div></div></div></section>
+
+  <section class="contact section" id="personal-contact"><div class="container"><div class="contact-grid"><div class="contact-info reveal"><span class="section-tag" data-i18n="personal.contactTag">// contact</span><h2 class="section-title" data-i18n-html="personal.contactTitle">Let's build<br /><em>something strong</em></h2><div class="contact-items"><a class="contact-item contact-item-link" href="https://discord.gg/bouladostudios" target="_blank" rel="noopener noreferrer"><div class="contact-icon">✦</div><div><span class="contact-label">Discord</span><span class="contact-val">BouladoS</span></div></a><a class="contact-item contact-item-link" href="https://x.com/BouladoStudios" target="_blank" rel="noopener noreferrer"><div class="contact-icon">𝕏</div><div><span class="contact-label">Twitter / X</span><span class="contact-val">@BouladoStudios</span></div></a></div></div></div></div></section>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">⌃</button>
+  <script src="script.js"></script>
+</body>
+</html>
